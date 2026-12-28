@@ -14,7 +14,7 @@
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 
-const file = process.argv[2] || 'sources/demo.js';
+const file = process.argv[2] || 'demo.js';
 const registered = [];
 
 const Park = {
@@ -96,6 +96,31 @@ if (typeof src.detail === 'function' && registered[0].feed) {
       check((c?.paragraphs || []).every((p) => typeof p === 'string' && p.trim() && !/<[a-z]/i.test(p)),
         'textChapter() 的段落必须是非空纯文本、不能含 HTML 标签');
       console.log(`  textChapter → ${c?.title}，${(c?.paragraphs || []).length} 段`);
+    }
+    if (typeof src.chapter === 'function') {
+      const cid = d?.singleChapterId || (Array.isArray(d?.chapters) && d.chapters[0] && d.chapters[0].id) || '';
+      const c = await src.chapter(first.id, cid);
+      check(Array.isArray(c?.pages) && c.pages.length > 0, 'chapter() 的 pages 必须是非空数组');
+      for (const p of c?.pages || []) {
+        check(typeof p.url === 'string' && /^https:\/\//i.test(p.url), 'chapter() 的 page.url 必须是 https 地址');
+      }
+      console.log(`  chapter → ${(c?.pages || []).length} 页，首图 ${(c?.pages || [])[0]?.url || '(无)'}`);
+    }
+  }
+}
+
+// 分区列表：feed 返回 sections 而不是 items
+if (typeof src.feed === 'function' && Array.isArray(src.feeds)) {
+  for (const f of src.feeds) {
+    if (f.key === 'latest') continue;
+    try {
+      const r = await src.feed(f.key, { page: 1 });
+      const ok = Array.isArray(r?.sections) || Array.isArray(r?.items);
+      check(ok, `feed("${f.key}") 既没有 items 也没有 sections`);
+      const n = Array.isArray(r?.sections) ? r.sections.length : (r?.items || []).length;
+      console.log(`  feed[${f.key}] → ${Array.isArray(r?.sections) ? n + ' 个分区' : n + ' 条'}`);
+    } catch (err) {
+      problems.push(`feed("${f.key}") 抛错：${err.message}`);
     }
   }
 }

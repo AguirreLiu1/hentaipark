@@ -3,6 +3,18 @@
   "apiVersion": 2,
   "sources": [
     {
+      "key": "demo_comic",
+      "name": "演示插件·漫画",
+      "version": "0.5.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "other",
+      "description": "不抓第三方站点的漫画样例，用于验证章节与图片链路",
+      "file": "demo_comic.js",
+      "apiVersion": 2,
+      "sha256": "395463f0d139047169c7cab82d56883ae049cfea6608321d1b4480e2aabed8ee"
+    },
+    {
       "key": "demo_novel",
       "name": "演示插件",
       "version": "0.4.0",
