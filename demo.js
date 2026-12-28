@@ -1,8 +1,8 @@
 /* demo：不联网的样例源，用于验证索引、安装与阅读链路。 */
 Park.register({
-  key: 'demo',
+  key: 'demo_novel',
   name: '演示插件',
-  version: '0.3.0',
+  version: '0.4.0',
   minAppVersion: '0.15.6',
   type: 'novel',
   category: 'novel',
