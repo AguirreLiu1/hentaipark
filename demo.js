@@ -54,7 +54,7 @@
   Park.register({
     key: 'demo',
     name: '演示插件',
-    version: '0.2.0',
+    version: '0.2.1',
     minAppVersion: '0.15.6',
     type: 'novel',
     category: 'novel',
@@ -84,7 +84,7 @@
       const w = WORKS.find((x) => x.id === id);
       if (!w) throw Park.error('NOT_FOUND', '作品不存在: ' + id);
       return Object.assign(toItem(w), {
-        url: this.homepage + '/' + w.id,
+        url: 'https://example.com/demo/' + w.id,
         authors: w.authors,
         description: w.description,
         tags: [],

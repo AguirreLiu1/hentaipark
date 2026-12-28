@@ -5,14 +5,14 @@
     {
       "key": "demo",
       "name": "演示插件",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "minAppVersion": "0.15.6",
       "type": "novel",
       "category": "novel",
       "description": "不联网的样例插件，用于验证索引、安装与阅读链路",
-      "file": "sources/demo.js",
+      "file": "demo.js",
       "apiVersion": 2,
-      "sha256": "49d67813a2cc13cfe77205cd74389f6abff6abb5db047110df563eb2c1059ab1"
+      "sha256": "4265a06d3cd0740e03c01f4af1b7e9e8359487976013b9e8f01e3b7b28a80e40"
     }
   ]
 }
